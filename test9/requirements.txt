@@ -1,0 +1,6 @@
+agno
+agentops
+mistralai
+googlesearch-python
+pycountry
+fastapi
