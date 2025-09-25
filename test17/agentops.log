@@ -1,0 +1,6 @@
+2025-09-25 20:38:37,140 - INFO - Agno instrumentation: Beginning immediate instrumentation
+2025-09-25 20:38:37,680 - INFO - Agno instrumentation: Successfully wrapped 9 methods
+2025-09-25 20:38:37,680 - INFO - Agno instrumentation: Immediate instrumentation completed successfully
+2025-09-25 20:38:37,682 - INFO - Session Replay for default trace: https://app.agentops.ai/sessions?trace_id=9ef9ffe24fc831d409e950ec5ae4df48
+2025-09-25 20:38:38,990 - INFO - You're on the agentops free plan 🤔
+2025-09-25 20:39:04,347 - INFO - Session Replay for default.session trace: https://app.agentops.ai/sessions?trace_id=9ef9ffe24fc831d409e950ec5ae4df48

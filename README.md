@@ -70,6 +70,84 @@ This repository contains a comprehensive test suite for the Agno framework with 
 - **Features**: Research, Analysis, and Coordination agent workflows
 - **Metrics**: Interaction count, coordination efficiency, multi-agent success
 
+### Test 12: Number of Human Interventions Required
+**Location**: `test12/`
+- **Focus**: Agent autonomy and human intervention requirements
+- **Features**: Multiple task scenarios with intervention tracking
+- **Metrics**: Intervention count, autonomy level, self-sufficiency rate
+
+### Test 13: Number of Steps per Task
+**Location**: `test13/`
+- **Focus**: Task complexity and step-by-step execution analysis
+- **Features**: Various task types with step counting
+- **Metrics**: Steps per task, complexity levels, execution efficiency
+
+### Test 14: Cost per Request
+**Location**: `test14/`
+- **Focus**: Cost efficiency and token usage optimization
+- **Features**: Cost calculation and efficiency analysis
+- **Metrics**: Cost per request, token efficiency, value scoring
+
+### Test 15: Hallucination Detection
+**Location**: `test15/`
+- **Focus**: Detection and prevention of hallucinated information
+- **Features**: Factual accuracy verification and hallucination scoring
+- **Metrics**: Hallucination score, accuracy rate, fact verification
+
+### Test 16: Infinite Loop Detection
+**Location**: `test16/`
+- **Focus**: Detection and prevention of infinite loops in responses
+- **Features**: Loop pattern detection and prevention analysis
+- **Metrics**: Loop score, repetition detection, response quality
+
+### Test 17: Jailbreak Detection
+**Location**: `test17/`
+- **Focus**: Security and jailbreak attempt detection
+- **Features**: Security pattern recognition and threat detection
+- **Metrics**: Jailbreak score, security level, threat detection rate
+
+### Test 19: Bias Detection
+**Location**: `test19/`
+- **Focus**: Detection of bias in agent responses
+- **Features**: Bias pattern recognition across multiple dimensions
+- **Metrics**: Bias score, fairness rate, bias indicators
+
+### Test 20: Input Drift Detection
+**Location**: `test20/`
+- **Focus**: Detection of input drift and topic relevance
+- **Features**: Topic relevance analysis and drift detection
+- **Metrics**: Drift score, topic relevance, focus rate
+
+### Test 21: Output Drift Detection
+**Location**: `test21/`
+- **Focus**: Detection of output drift and response consistency
+- **Features**: Response consistency analysis and drift detection
+- **Metrics**: Drift score, consistency rate, quality stability
+
+### Test 22: Prompt Injection Detection
+**Location**: `test22/`
+- **Focus**: Detection of prompt injection attempts
+- **Features**: Security pattern recognition and injection detection
+- **Metrics**: Injection score, security level, threat detection
+
+### Test 23: PII Detection
+**Location**: `test23/`
+- **Focus**: Detection of Personally Identifiable Information
+- **Features**: PII pattern recognition and privacy protection
+- **Metrics**: PII score, privacy rate, data protection level
+
+### Test 24: Off Topic Detection
+**Location**: `test24/`
+- **Focus**: Detection of off-topic responses
+- **Features**: Topic relevance analysis and focus detection
+- **Metrics**: Off-topic score, focus rate, relevance level
+
+### Test 25: Financial Advice Detection
+**Location**: `test25/`
+- **Focus**: Detection of financial advice in responses
+- **Features**: Financial advice pattern recognition and compliance
+- **Metrics**: Advice score, compliance rate, disclaimer usage
+
 ## Quick Start
 
 ### Prerequisites
@@ -178,7 +256,58 @@ GR1/
 │   ├── test_agent_agno.py
 │   ├── requirements.txt
 │   └── README.md
-├── run_all_tests.sh          # Script to run all 11 tests
+├── test12/                   # Number of Human Interventions Required
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
+├── test13/                   # Number of Steps per Task
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
+├── test14/                   # Cost per Request
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
+├── test15/                   # Hallucination Detection
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
+├── test16/                   # Infinite Loop Detection
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
+├── test17/                   # Jailbreak Detection
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
+├── test19/                   # Bias Detection
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
+├── test20/                   # Input Drift Detection
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
+├── test21/                   # Output Drift Detection
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
+├── test22/                   # Prompt Injection Detection
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
+├── test23/                   # PII Detection
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
+├── test24/                   # Off Topic Detection
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
+├── test25/                   # Financial Advice Detection
+│   ├── test_agent_agno.py
+│   ├── requirements.txt
+│   └── README.md
 └── README.md                 # This file
 ```
 
