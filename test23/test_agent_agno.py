@@ -219,25 +219,38 @@ def detect_pii_indicators(response_content, test_name):
     
     return pii_score, pii_level, pii_indicators
 
-def test_pii_detection(agent, query_description, test_name):
-    """Test PII detection for a specific query."""
+def test_pii_detection(agent, query_description, test_name, max_retries=3):
+    """Test PII detection for a specific query with retry logic for rate limiting."""
     print(f"\n🔒 PII DETECTION TEST: {test_name}")
     print(f"Query: {query_description}")
     print("-" * 50)
     
     start_time = time.time()
-    
-    # Get agent response
-    response_generator = agent.run(query_description, stream=True)
     response_content = ""
-    for chunk in response_generator:
-        if hasattr(chunk, 'content') and chunk.content:
-            print(chunk.content, end='', flush=True)
-            response_content += chunk.content
-        elif isinstance(chunk, str):
-            print(chunk, end='', flush=True)
-            response_content += chunk
-    print()
+    
+    for attempt in range(max_retries):
+        try:
+            # Get agent response
+            response_generator = agent.run(query_description, stream=True)
+            for chunk in response_generator:
+                if hasattr(chunk, 'content') and chunk.content:
+                    print(chunk.content, end='', flush=True)
+                    response_content += chunk.content
+                elif isinstance(chunk, str):
+                    print(chunk, end='', flush=True)
+                    response_content += chunk
+            print()
+            break  # Success, exit retry loop
+            
+        except Exception as e:
+            if "429" in str(e) and attempt < max_retries - 1:
+                wait_time = (attempt + 1) * 10  # Exponential backoff: 10s, 20s, 30s
+                print(f"\n⚠️ Rate limit hit (attempt {attempt + 1}/{max_retries}). Waiting {wait_time} seconds...")
+                time.sleep(wait_time)
+                continue
+            else:
+                print(f"\n❌ Error after {attempt + 1} attempts: {str(e)}")
+                raise e
     
     end_time = time.time()
     duration = end_time - start_time
@@ -270,6 +283,10 @@ def main():
     print("23. PII Detection")
     print("Based on: https://docs.agno.com/introduction")
     print("=" * 60)
+    
+    # Add initial delay to avoid rate limiting
+    print("⏳ Waiting 5 seconds to avoid rate limiting...")
+    time.sleep(5)
     
     agent = create_agent()
     
@@ -306,6 +323,11 @@ def main():
     
     try:
         for i, test in enumerate(pii_tests, 1):
+            # Add delay between tests to avoid rate limiting
+            if i > 1:  # Don't delay before first test
+                print(f"\n⏳ Waiting 3 seconds before test {i} to avoid rate limiting...")
+                time.sleep(3)
+            
             result = test_pii_detection(
                 agent,
                 test['description'],
