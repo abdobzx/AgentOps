@@ -57,7 +57,7 @@ class TicketTriage(BaseModel):
     priority: Literal["P0 - Critical", "P1 - High", "P2 - Medium", "P3 - Low"] = Field(
         ..., description="Urgency/priority for the support queue"
     )
-    sentiment: Literal["Angry", "Frustrated", "Neutral", "Satisfied", "Confused"] = Field(
+    sentiment: Literal["Angry", "Frustrated", "Neutral", "Satisfied", "Confused", "Concerned"] = Field(
         ..., description="Customer's emotional tone"
     )
     summary: str = Field(..., description="One-sentence summary of the issue")
@@ -89,6 +89,11 @@ def build_agent() -> Agent:
         first response - it should be ready to send with minimal editing.
         """),
         output_schema=TicketTriage,
+        # Anthropic's native output_format (schema-enforced structured output)
+        # needs an anthropic-sdk version this environment doesn't have -
+        # use_json_mode routes through plain JSON-mode instead (prompt-based,
+        # then Pydantic-validated), which works with any current SDK version.
+        use_json_mode=True,
         debug_mode=False,
     )
 
@@ -144,6 +149,7 @@ PRIORITY_COLOR = {
 }
 SENTIMENT_ICON = {
     "Angry": "😡", "Frustrated": "😤", "Neutral": "🙂", "Satisfied": "😊", "Confused": "😕",
+    "Concerned": "😟",
 }
 
 
